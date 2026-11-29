@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|privacy-policy|terms-of-service|.*\\..*).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
