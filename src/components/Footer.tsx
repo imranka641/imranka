@@ -7,8 +7,10 @@ import {
   Send,
   ArrowUp,
   MapPin,
+  ShieldCheck,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { navigateToRoute } from '../utils/navigation';
 
 interface FooterProps {
   onOpenCV?: () => void;
@@ -152,8 +154,20 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCV }) => {
 
         {/* Bottom Tier */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <div className="text-slate-400 text-center sm:text-left">
+          <div className="text-slate-400 text-center sm:text-left flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
             <span>© {new Date().getFullYear()} Imran Kedir Ahmed. {t.footer.rights}</span>
+            <span aria-hidden="true" className="text-slate-600 hidden sm:inline">·</span>
+            <a
+              href="/privacy-policy"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToRoute('/privacy-policy');
+              }}
+              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-cyan-400 transition-colors"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
+              <span>MakeCV Privacy Policy</span>
+            </a>
           </div>
 
           <button

@@ -18,16 +18,39 @@ import { CVModal } from './components/CVModal';
 import { ChatBot } from './components/ChatBot';
 import { CursorAura } from './components/CursorAura';
 import { CinematicIntro } from './components/CinematicIntro';
+import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
 import { prefersReducedMotion } from './utils/webglUtils';
+import { isPrivacyPolicyRoute, navigateToRoute } from './utils/navigation';
 
 export function AppContent() {
   const { isRTL } = useLanguage();
   const [activeSection, setActiveSection] = useState<string>('home');
   const [selectedProjectType, setSelectedProjectType] = useState<string>('Business Website');
   const [isCVModalOpen, setIsCVModalOpen] = useState<boolean>(false);
+  const [showPrivacyPolicy, setShowPrivacyPolicy] = useState<boolean>(() =>
+    isPrivacyPolicyRoute()
+  );
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
+    const syncRoute = () => {
+      const onPolicy = isPrivacyPolicyRoute();
+      setShowPrivacyPolicy(onPolicy);
+      document.title = onPolicy
+        ? 'Privacy Policy – MakeCV | IK Digitals'
+        : 'Imran Kedir Ahmed | Full-Stack Web & Mobile Developer';
+    };
+
+    syncRoute();
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (showPrivacyPolicy || prefersReducedMotion()) return;
 
     const lenis = new Lenis({
       duration: 1.05,
@@ -47,9 +70,10 @@ export function AppContent() {
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, []);
+  }, [showPrivacyPolicy]);
 
   useEffect(() => {
+    if (showPrivacyPolicy) return;
     const handleScroll = () => {
       const sections = [
         'home',
@@ -79,7 +103,11 @@ export function AppContent() {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [showPrivacyPolicy]);
+
+  if (showPrivacyPolicy) {
+    return <PrivacyPolicyPage onBack={() => navigateToRoute('/')} />;
+  }
 
   const handleSelectServiceType = (projectType: string) => {
     setSelectedProjectType(projectType);

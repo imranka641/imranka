@@ -15,9 +15,11 @@ import {
   Globe,
   Github,
   Info,
+  ShieldCheck,
 } from 'lucide-react';
 import { Project } from '../types';
 import { ProjectMockup } from './ProjectMockup';
+import { navigateToRoute } from '../utils/navigation';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -407,6 +409,21 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </div>
 
               <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+                {project.id === 'makecv' && (
+                  <a
+                    href="/privacy-policy"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onClose();
+                      navigateToRoute('/privacy-policy');
+                    }}
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-cyan-300 light:text-blue-700 bg-cyan-500/10 light:bg-cyan-50 border border-cyan-500/30 light:border-cyan-200 hover:border-cyan-400 transition-all"
+                  >
+                    <ShieldCheck className="w-4 h-4" />
+                    <span>Privacy Policy</span>
+                  </a>
+                )}
+
                 {project.githubUrl && (
                   <a
                     href={project.githubUrl}
