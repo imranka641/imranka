@@ -8,6 +8,7 @@ import {
   ArrowUp,
   MapPin,
   ShieldCheck,
+  FileCheck2,
 } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { navigateToRoute } from '../utils/navigation';
@@ -167,6 +168,18 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCV }) => {
             >
               <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
               <span>MakeCV Privacy Policy</span>
+            </a>
+            <span aria-hidden="true" className="text-slate-600 hidden sm:inline">·</span>
+            <a
+              href="/terms-of-service"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateToRoute('/terms-of-service');
+              }}
+              className="inline-flex items-center gap-1.5 text-slate-300 hover:text-cyan-400 transition-colors"
+            >
+              <FileCheck2 className="w-3.5 h-3.5 text-cyan-400" />
+              <span>MakeCV Terms of Service</span>
             </a>
           </div>
 

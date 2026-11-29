@@ -9,9 +9,11 @@ import {
   ShieldCheck,
   Sun,
   Moon,
+  FileCheck2,
 } from 'lucide-react';
 import { MAKECV_PRIVACY_POLICY } from '../data/privacyPolicyData';
 import { useTheme } from '../context/ThemeContext';
+import { navigateToRoute } from '../utils/navigation';
 
 interface PrivacyPolicyPageProps {
   onBack: () => void;
@@ -128,7 +130,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onBack }) 
         {/* 30 / 70 Asymmetric Editorial Layout: Index Rail + Policy Body */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Sticky Section Index Rail */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-24 print:hidden">
+          <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-4 print:hidden">
             <div className="p-5 rounded-2xl bg-[#080e22]/85 dark:bg-[#080e22]/85 light:bg-white border border-slate-800/80 dark:border-slate-800/80 light:border-slate-200">
               <div className="text-xs font-mono uppercase tracking-wider text-slate-400 light:text-slate-500 mb-3">
                 Policy Contents
@@ -147,6 +149,23 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onBack }) 
                   </button>
                 ))}
               </nav>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-[#080e22]/70 dark:bg-[#080e22]/70 light:bg-white border border-slate-800/80 light:border-slate-200 flex items-center justify-between gap-3">
+              <span className="text-xs text-slate-400 light:text-slate-600">
+                Related document
+              </span>
+              <a
+                href="/terms-of-service"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateToRoute('/terms-of-service');
+                }}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-400 light:text-blue-700 hover:underline whitespace-nowrap"
+              >
+                <FileCheck2 className="w-3.5 h-3.5 shrink-0" />
+                <span>Terms of Service</span>
+              </a>
             </div>
           </aside>
 

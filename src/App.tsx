@@ -19,8 +19,13 @@ import { ChatBot } from './components/ChatBot';
 import { CursorAura } from './components/CursorAura';
 import { CinematicIntro } from './components/CinematicIntro';
 import { PrivacyPolicyPage } from './components/PrivacyPolicyPage';
+import { TermsOfServicePage } from './components/TermsOfServicePage';
 import { prefersReducedMotion } from './utils/webglUtils';
-import { isPrivacyPolicyRoute, navigateToRoute } from './utils/navigation';
+import {
+  isPrivacyPolicyRoute,
+  isTermsOfServiceRoute,
+  navigateToRoute,
+} from './utils/navigation';
 
 export function AppContent() {
   const { isRTL } = useLanguage();
@@ -30,14 +35,25 @@ export function AppContent() {
   const [showPrivacyPolicy, setShowPrivacyPolicy] = useState<boolean>(() =>
     isPrivacyPolicyRoute()
   );
+  const [showTermsOfService, setShowTermsOfService] = useState<boolean>(() =>
+    isTermsOfServiceRoute()
+  );
+
+  const isLegalRoute = showPrivacyPolicy || showTermsOfService;
 
   useEffect(() => {
     const syncRoute = () => {
       const onPolicy = isPrivacyPolicyRoute();
+      const onTerms = isTermsOfServiceRoute();
       setShowPrivacyPolicy(onPolicy);
-      document.title = onPolicy
-        ? 'Privacy Policy – MakeCV | IK Digitals'
-        : 'Imran Kedir Ahmed | Full-Stack Web & Mobile Developer';
+      setShowTermsOfService(onTerms);
+      if (onPolicy) {
+        document.title = 'Privacy Policy – MakeCV | IK Digitals';
+      } else if (onTerms) {
+        document.title = 'MakeCV – Terms of Service | IK Digitals';
+      } else {
+        document.title = 'Imran Kedir Ahmed | Full-Stack Web & Mobile Developer';
+      }
     };
 
     syncRoute();
@@ -50,7 +66,7 @@ export function AppContent() {
   }, []);
 
   useEffect(() => {
-    if (showPrivacyPolicy || prefersReducedMotion()) return;
+    if (isLegalRoute || prefersReducedMotion()) return;
 
     const lenis = new Lenis({
       duration: 1.05,
@@ -70,10 +86,10 @@ export function AppContent() {
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, [showPrivacyPolicy]);
+  }, [isLegalRoute]);
 
   useEffect(() => {
-    if (showPrivacyPolicy) return;
+    if (isLegalRoute) return;
     const handleScroll = () => {
       const sections = [
         'home',
@@ -103,10 +119,14 @@ export function AppContent() {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [showPrivacyPolicy]);
+  }, [isLegalRoute]);
 
   if (showPrivacyPolicy) {
     return <PrivacyPolicyPage onBack={() => navigateToRoute('/')} />;
+  }
+
+  if (showTermsOfService) {
+    return <TermsOfServicePage onBack={() => navigateToRoute('/')} />;
   }
 
   const handleSelectServiceType = (projectType: string) => {

@@ -16,6 +16,7 @@ import {
   Github,
   Info,
   ShieldCheck,
+  FileCheck2,
 } from 'lucide-react';
 import { Project } from '../types';
 import { ProjectMockup } from './ProjectMockup';
@@ -410,18 +411,32 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
               <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
                 {project.id === 'makecv' && (
-                  <a
-                    href="/privacy-policy"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onClose();
-                      navigateToRoute('/privacy-policy');
-                    }}
-                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-cyan-300 light:text-blue-700 bg-cyan-500/10 light:bg-cyan-50 border border-cyan-500/30 light:border-cyan-200 hover:border-cyan-400 transition-all"
-                  >
-                    <ShieldCheck className="w-4 h-4" />
-                    <span>Privacy Policy</span>
-                  </a>
+                  <>
+                    <a
+                      href="/privacy-policy"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onClose();
+                        navigateToRoute('/privacy-policy');
+                      }}
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-cyan-300 light:text-blue-700 bg-cyan-500/10 light:bg-cyan-50 border border-cyan-500/30 light:border-cyan-200 hover:border-cyan-400 transition-all"
+                    >
+                      <ShieldCheck className="w-4 h-4" />
+                      <span>Privacy Policy</span>
+                    </a>
+                    <a
+                      href="/terms-of-service"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onClose();
+                        navigateToRoute('/terms-of-service');
+                      }}
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-cyan-300 light:text-blue-700 bg-cyan-500/10 light:bg-cyan-50 border border-cyan-500/30 light:border-cyan-200 hover:border-cyan-400 transition-all"
+                    >
+                      <FileCheck2 className="w-4 h-4" />
+                      <span>Terms of Service</span>
+                    </a>
+                  </>
                 )}
 
                 {project.githubUrl && (
